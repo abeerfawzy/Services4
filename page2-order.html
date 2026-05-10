@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Design Service - Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5B4EFF;
+    --primary-light: #7B70FF;
+    --primary-dark: #3D32E0;
+    --bg: #f5f5ff;
+    --white: #ffffff;
+    --dark: #1a1a2e;
+    --gray: #888;
+    --light-gray: #f0f0fb;
+    --border: #e0e0f0;
+    --text: #2d2d4e;
+    --green: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: var(--white);
+    padding: 14px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(91,78,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.5s ease;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    background: var(--primary);
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn-nav {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-nav:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(91,78,255,0.38);
+  }
+
+  /* ===== ORDER PAGE ===== */
+  .order-page {
+    flex: 1;
+    padding: 60px 50px 70px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-head {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+
+  .page-head h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .s-line {
+    width: 50px; height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+
+  .page-head p {
+    font-size: 15px;
+    color: var(--gray);
+  }
+
+  /* ===== FORM CARD ===== */
+  .form-card {
+    background: white;
+    border-radius: 22px;
+    padding: 40px 44px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 48px rgba(91,78,255,0.07);
+    max-width: 640px;
+    margin: 0 auto;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .form-group { margin-bottom: 24px; }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .req { color: var(--primary); }
+  .opt { color: var(--gray); font-weight: 400; font-size: 12px; }
+
+  .form-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  .form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(91,78,255,0.10);
+    background: white;
+  }
+
+  .form-input::placeholder { color: #c0c0d0; }
+
+  .form-select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B4EFF' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 106px;
+    line-height: 1.7;
+  }
+
+  .char-hint {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 5px;
+    text-align: left;
+    transition: color 0.2s;
+  }
+
+  .upload-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .upload-field { flex: 1; }
+
+  .btn-browse {
+    background: var(--light-gray);
+    border: 1.5px solid var(--border);
+    color: var(--dark);
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .btn-browse:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .upload-note {
+    font-size: 11.5px;
+    color: var(--gray);
+    margin-top: 5px;
+  }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .btn-submit {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 17px;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(91,78,255,0.42);
+  }
+
+  .btn-submit:active { transform: scale(0.98); }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 34px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 640px;
+    margin: 28px auto 0;
+    text-align: center;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .trust-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+
+  .t-icon { font-size: 24px; }
+  .t-label { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .t-sub { font-size: 11px; color: var(--gray); }
+
+  /* ===== SUCCESS STATE ===== */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(91,78,255,0.08);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-overlay.show { display: flex; }
+
+  .success-box {
+    background: white;
+    border-radius: 24px;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(91,78,255,0.2);
+    animation: popIn 0.4s ease;
+    max-width: 380px;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .success-icon { font-size: 60px; margin-bottom: 16px; }
+  .success-title { font-size: 22px; font-weight: 900; color: var(--dark); margin-bottom: 10px; }
+  .success-sub { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
+
+  .btn-close {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-close:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 32px 40px;
+    margin-top: auto;
+  }
+
+  .foot-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .foot-icon {
+    background: var(--primary);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .foot-copy { font-size: 13px; opacity: 0.45; margin-bottom: 16px; }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .socials a {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .socials a:hover { color: white; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="page1-home.html" class="logo">
+    <div class="logo-icon">UI</div>
+    UI/UX Design Service
+  </a>
+  <ul class="nav-links">
+    <li><a href="page1-home.html">الرئيسية</a></li>
+    <li><a href="#">الأسعار</a></li>
+    <li><a href="#">أمثلة</a></li>
+  </ul>
+  <a href="page1-home.html" class="btn-nav">← الرئيسية</a>
+</nav>
+
+<!-- ORDER PAGE -->
+<div class="order-page">
+
+  <div class="page-head">
+    <h1>Order Your Design</h1>
+    <div class="s-line"></div>
+    <p>Fill out the form below to place your order</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card">
+
+    <div class="form-group">
+      <label class="form-label">Full Name <span class="req">*</span></label>
+      <input class="form-input" id="inp-name" type="text" placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email <span class="req">*</span></label>
+      <input class="form-input" id="inp-email" type="email" placeholder="Enter your email">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Project Type <span class="req">*</span></label>
+      <select class="form-input form-select" id="inp-type">
+        <option value="">Select project type</option>
+        <option value="website">Website</option>
+        <option value="mobile">Mobile App</option>
+        <option value="dashboard">Dashboard</option>
+        <option value="landing">Landing Page</option>
+        <option value="ecommerce">E-Commerce</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description of Request <span class="req">*</span></label>
+      <textarea
+        class="form-input form-textarea"
+        id="inp-desc"
+        placeholder="Describe your project in detail (min 20 characters)..."
+        oninput="updateChar()"
+      ></textarea>
+      <div class="char-hint" id="char-hint"><span id="char-count">0</span> / 20</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Preferred Colors <span class="opt">(Optional)</span></label>
+      <input class="form-input" id="inp-colors" type="text" placeholder="e.g. Blue, White, Purple">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Upload Reference Image <span class="opt">(Optional)</span></label>
+      <div class="upload-row">
+        <input class="form-input upload-field" id="file-display" type="text" placeholder="📁  Choose an image..." readonly>
+        <input type="file" id="file-real" accept=".jpg,.jpeg,.png,.gif,.webp" style="display:none" onchange="showFile()">
+        <button class="btn-browse" onclick="document.getElementById('file-real').click()">Browse</button>
+      </div>
+      <div class="upload-note">JPG, PNG (Max 5MB)</div>
+    </div>
+
+    <button class="btn-submit" onclick="submitOrder()">
+      🚀 Submit Order
+    </button>
+
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="t-icon">⚡</div>
+      <div class="t-label">Fast Delivery</div>
+      <div class="t-sub">2-3 Days</div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon">💎</div>
+      <div class="t-label">High Quality</div>
+      <div class="t-sub">Professional Design</div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon">🔄</div>
+      <div class="t-label">Free Revision</div>
+      <div class="t-sub">One Revision</div>
+    </div>
+    <div class="trust-item">
+      <div class="t-icon">✅</div>
+      <div class="t-label">100% Satisfaction</div>
+      <div class="t-sub">Guaranteed</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">تم إرسال طلبك!</div>
+    <div class="success-sub">شكراً لك! سنتواصل معك في أقرب وقت ممكن.<br>التسليم خلال 2-3 أيام.</div>
+    <button class="btn-close" onclick="closeSuccess()">حسناً ✓</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">
+    <div class="foot-icon">🎨</div>
+    UI/UX Design Service
+  </div>
+  <div class="foot-copy">© 2026 All Rights Reserved.</div>
+  <div class="socials">
+    <a href="#">f</a>
+    <a href="#">𝕏</a>
+    <a href="#">ig</a>
+    <a href="#">in</a>
+  </div>
+</footer>
+
+<script>
+  function updateChar() {
+    const len = document.getElementById('inp-desc').value.length;
+    const el = document.getElementById('char-count');
+    const hint = document.getElementById('char-hint');
+    el.textContent = len;
+    hint.style.color = len >= 20 ? '#22c55e' : '#888';
+  }
+
+  function showFile() {
+    const file = document.getElementById('file-real').files[0];
+    if (file) document.getElementById('file-display').value = file.name;
+  }
+
+  function submitOrder() {
+    const name  = document.getElementById('inp-name').value.trim();
+    const email = document.getElementById('inp-email').value.trim();
+    const type  = document.getElementById('inp-type').value;
+    const desc  = document.getElementById('inp-desc').value.trim();
+
+    if (!name) { shake('inp-name'); return; }
+    if (!email || !email.includes('@')) { shake('inp-email'); return; }
+    if (!type) { shake('inp-type'); return; }
+    if (desc.length < 20) { shake('inp-desc'); return; }
+
+    document.getElementById('success-overlay').classList.add('show');
+  }
+
+  function closeSuccess() {
+    document.getElementById('success-overlay').classList.remove('show');
+    // reset form
+    ['inp-name','inp-email','inp-desc','inp-colors'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('inp-type').value = '';
+    document.getElementById('file-display').value = '';
+    document.getElementById('char-count').textContent = '0';
+    document.getElementById('char-hint').style.color = '#888';
+  }
+
+  function shake(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#ef4444';
+    el.style.animation = 'none';
+    el.offsetHeight; // reflow
+    el.style.animation = 'shake 0.4s ease';
+    setTimeout(() => {
+      el.style.borderColor = '';
+      el.style.animation = '';
+    }, 600);
+    el.focus();
+  }
+</script>
+
+<style>
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+  }
+</style>
+</body>
+</html>
